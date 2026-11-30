@@ -18,7 +18,7 @@ class AppState extends ChangeNotifier {
   RepeatPolicy repeatPolicy = RepeatPolicy.latest;
   Map<String, dynamic>? legacySummary;
   String? storageError;
-  Future<void> _pendingSave = Future<void>.value();
+  Future<void>? _pendingSave;
 
   List<AcademicTerm> get terms => List.unmodifiable(
       _terms.toList()..sort((a, b) => a.order.compareTo(b.order)));
@@ -105,7 +105,9 @@ class AppState extends ChangeNotifier {
       'legacySummary': legacySummary,
     });
     // Hızlı düzenlemeler eski kaydın yenisinin üstüne yazmasına yol açmaz.
-    _pendingSave = _pendingSave.then((_) async {
+    final previous = _pendingSave;
+    late final Future<void> saving;
+    saving = (previous ?? Future<void>.value()).then((_) async {
       try {
         final p = _prefs;
         if (p != null && !await p.setString(_storageKey, encoded)) {
@@ -120,8 +122,11 @@ class AppState extends ChangeNotifier {
             'Değişiklikler cihazına kaydedilemedi. Tekrar kaydetmeyi dene.';
         notifyListeners();
       }
+    }).whenComplete(() {
+      if (identical(_pendingSave, saving)) _pendingSave = null;
     });
-    return _pendingSave;
+    _pendingSave = saving;
+    return saving;
   }
 
   Future<void> retrySave() => _save();

@@ -1,6 +1,14 @@
 # E-Kampüs iOS
 
-Flutter kaynak projesi. Dönemler / GANO, ders havuzu, ders programı ve devamsızlık ekranları iOS hedefiyle birlikte gelir. Notlar ve dönemler cihazda saklanır.
+E-Kampüs, öğrencilerin ders programını, devamsızlıklarını ve genel ağırlıklı not ortalamasını (GANO) takip edebildiği bir Flutter iOS uygulamasıdır. Ders kataloğu çevrimdışı kullanılabilir. Notlar ve dönemler cihazda saklanır.
+
+<img src="docs/ana-ekran.png" width="280" alt="iPhone’da E-Kampüs ana ekranı, dönem özeti ve Dönemler / GANO kartı">
+
+## Kısa demo
+
+1. Ana ekranda **Dönemler / GANO** kartını aç. **Dönem ekle** ile yeni bir dönem oluştur.
+2. **Bu döneme ders ekle** düğmesine dokun. Katalogdan yerel kredisi ve AKTS değeri sıfırdan büyük bir ders seç.
+3. **Harf notu** alanından **AA** seç. Yeni dönemde tek ders varsa dönem ortalaması 4.00 olur. Aynı notu **FF** olarak değiştirince dönem ortalaması 0.00’a iner.
 
 ## Mac’te çalıştırma
 
@@ -26,18 +34,15 @@ Paketin çevrimdışı kataloğu `Medeniyet_Universitesi_Tum_Dersler.xlsx` dosya
 
 ## Doğrulama
 
-GANO ve kayıt biçimi için 19 bağımsız Dart kontrolü çalıştırıldı. Xcode proje yapısı ve katalog verisi doğrulandı. iPhone veya iOS Simulator derlemesi macOS ve Xcode üzerinde yapılmalı.
+Aşağıdaki komutlar sırasıyla GANO hesaplama ve kayıt biçimini, ekran davranışlarını, statik analizi ve iOS simülatör derlemesini kontrol eder.
 
 ```bash
 dart test/transcript_checks.dart
 flutter test
+flutter analyze
+flutter build ios --simulator --debug
 ```
 
 [Flutter iOS geliştirme kurulumu](https://docs.flutter.dev/platform-integration/ios/setup)
 
 iOS Runner, Flutter 3.44.0 şablonundan oluşturuldu. Lisans metni `Flutter-LICENSE.txt` dosyasında yer alır.
-# ekampusbyozgur
-# ekampusbyozgur
-# ekampusbyozgur
-# ekampusbyozgur
-# ekampusbyozgur

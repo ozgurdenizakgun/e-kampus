@@ -15,8 +15,9 @@ void main() {
     await appState.load();
   });
 
-  testWidgets('Telefonda dönem ekle, katalogdan ders seç ve not gir',
-      (tester) async {
+  testWidgets('Telefonda dönem ekle, katalogdan ders seç ve not gir', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -30,30 +31,45 @@ void main() {
     await tester.pumpAndSettle();
     expect(appState.terms.length, 2);
     final add = find.text('Bu döneme ders ekle');
-    await tester.ensureVisible(add);
+    await tester.scrollUntilVisible(
+      add,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(add);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Matematik'));
     await tester.pumpAndSettle();
     final grade = find.byType(DropdownButtonFormField<String>).last;
-    await tester.ensureVisible(grade);
+    await tester.scrollUntilVisible(
+      grade,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(grade);
     await tester.pumpAndSettle();
     await tester.tap(find.text('AA').last);
     await tester.pumpAndSettle();
     expect(appState.gpa.average, 4);
     expect(appState.term('2020-0').scores['MAT101']!.letter, 'AA');
-    expect(appState.selectedCourses,
-        isEmpty); // geçmişe bakmak günceli değiştirmez
+    expect(
+      appState.selectedCourses,
+      isEmpty,
+    ); // geçmişe bakmak günceli değiştirmez
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Elle ders eklerken boş ve geçersiz kredi reddedilir',
-      (tester) async {
+  testWidgets('Elle ders eklerken boş ve geçersiz kredi reddedilir', (
+    tester,
+  ) async {
     await tester.pumpWidget(const MaterialApp(home: GnoScreen()));
     await tester.pumpAndSettle();
     final add = find.text('Bu döneme ders ekle');
-    await tester.ensureVisible(add);
+    await tester.scrollUntilVisible(
+      add,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(add);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Elle ders ekle'));

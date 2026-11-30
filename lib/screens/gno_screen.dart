@@ -267,6 +267,7 @@ class _GnoScreenState extends State<GnoScreen> {
                     style: TextStyle(color: Colors.deepOrange)),
               const SizedBox(height: 8),
               DropdownButtonFormField<String>(
+                  isExpanded: true,
                   key: ValueKey('${t.id}:$key:${score?.letter}'),
                   initialValue: gradePoints.containsKey(score?.letter)
                       ? score!.letter
