@@ -1,4 +1,4 @@
-# Flutter project metadata. Checked in alongside the Xcode target.
+# Flutter project metadata. Checked in alongside the mobile targets.
 version:
   revision: "559ffa3f75e7402d65a8def9c28389a9b2e6fe42"
   channel: "stable"
@@ -11,6 +11,9 @@ migration:
     - platform: ios
       create_revision: "559ffa3f75e7402d65a8def9c28389a9b2e6fe42"
       base_revision: "559ffa3f75e7402d65a8def9c28389a9b2e6fe42"
+    - platform: android
+      create_revision: c197ca5199e9ee5661e865596c9c07294dfab51c
+      base_revision: c197ca5199e9ee5661e865596c9c07294dfab51c
   unmanaged_files:
     - 'lib/main.dart'
     - 'ios/Runner.xcodeproj/project.pbxproj'
