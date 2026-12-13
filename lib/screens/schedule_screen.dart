@@ -129,10 +129,7 @@ class ScheduleScreen extends StatelessWidget {
       }
     }
 
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: children,
-    );
+    return ListView(padding: const EdgeInsets.all(16), children: children);
   }
 
   Widget _dayHeader(BuildContext context, int day, bool isToday) {
@@ -141,12 +138,14 @@ class ScheduleScreen extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 8),
       child: Row(
         children: [
-          Text(
-            dayNames[day],
-            style: TextStyle(
-              fontSize: 17,
-              fontWeight: FontWeight.bold,
-              color: isToday ? scheme.primary : Colors.black87,
+          Flexible(
+            child: Text(
+              dayNames[day],
+              style: TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.bold,
+                color: isToday ? scheme.primary : Colors.black87,
+              ),
             ),
           ),
           if (isToday) ...[

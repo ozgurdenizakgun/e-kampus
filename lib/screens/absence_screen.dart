@@ -37,8 +37,13 @@ class AbsenceScreen extends StatelessWidget {
     }
 
     final scheme = Theme.of(context).colorScheme;
-    final total = courses.fold<int>(0, (t, c) => t + appState.absenceOf(c.code));
-    final risky = courses.where((c) => appState.absenceOf(c.code) >= absenceLimit).length;
+    final total = courses.fold<int>(
+      0,
+      (t, c) => t + appState.absenceOf(c.code),
+    );
+    final risky = courses
+        .where((c) => appState.absenceOf(c.code) >= absenceLimit)
+        .length;
 
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -52,9 +57,9 @@ class AbsenceScreen extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              _summary('$total', 'Toplam devamsızlık'),
-              _summary('$risky', 'Sınırda / aşan ders'),
-              _summary('$absenceLimit', 'Ders başı sınır'),
+              Expanded(child: _summary('$total', 'Toplam devamsızlık')),
+              Expanded(child: _summary('$risky', 'Sınırda / aşan ders')),
+              Expanded(child: _summary('$absenceLimit', 'Ders başı sınır')),
             ],
           ),
         ),
@@ -142,7 +147,10 @@ class _AbsenceCard extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       course.code,
-                      style: const TextStyle(color: Colors.black54, fontSize: 13),
+                      style: const TextStyle(
+                        color: Colors.black54,
+                        fontSize: 13,
+                      ),
                     ),
                   ],
                 ),
@@ -186,7 +194,11 @@ class _AbsenceCard extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             status,
-            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: color),
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              color: color,
+            ),
           ),
         ],
       ),

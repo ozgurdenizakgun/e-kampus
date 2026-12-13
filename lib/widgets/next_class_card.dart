@@ -22,8 +22,20 @@ _Next? _findNext(DateTime now) {
       for (var add = 0; add < 8; add++) {
         final day = DateTime(now.year, now.month, now.day + add);
         if (day.weekday != s.day) continue;
-        final start = DateTime(day.year, day.month, day.day, s.start ~/ 60, s.start % 60);
-        final end = DateTime(day.year, day.month, day.day, s.end ~/ 60, s.end % 60);
+        final start = DateTime(
+          day.year,
+          day.month,
+          day.day,
+          s.start ~/ 60,
+          s.start % 60,
+        );
+        final end = DateTime(
+          day.year,
+          day.month,
+          day.day,
+          s.end ~/ 60,
+          s.end % 60,
+        );
         if (!end.isAfter(now)) continue;
         if (best == null || start.isBefore(best.start)) {
           best = _Next(c, s, start, end);
@@ -175,13 +187,16 @@ class _NextClassCardState extends State<NextClassCard> {
           ),
           if (time.isNotEmpty) ...[
             const SizedBox(width: 8),
-            Text(
-              time,
-              textAlign: TextAlign.right,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.bold,
-                color: scheme.primary,
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 96),
+              child: Text(
+                time,
+                textAlign: TextAlign.right,
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                  color: scheme.primary,
+                ),
               ),
             ),
           ],
