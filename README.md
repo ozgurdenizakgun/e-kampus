@@ -1,5 +1,7 @@
 # E-Kampüs
 
+> **In English:** E-Kampüs is a Flutter app for Android and iOS that helps university students track their class schedule, absences and grade average (GPA). The course catalogue works offline and term records stay on the device. The app and the documentation below are in Turkish.
+
 E-Kampüs, üniversite öğrencilerinin ders programını, devamsızlıklarını ve genel ağırlıklı not ortalamasını (GANO) tek yerde takip edebilmesi için geliştirilmiş bir öğrenci projesidir. Android ve iOS uygulamaları aynı Flutter kodunu kullanır. Ders kataloğu çevrimdışı çalışır, dönem kayıtları cihazda saklanır.
 
 | Android · Pixel 6 | iOS · iPhone 17e |
