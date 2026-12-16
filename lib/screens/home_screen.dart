@@ -101,6 +101,20 @@ class HomeScreen extends StatelessWidget {
                 ],
               ],
             ),
+            const SizedBox(height: 32),
+            const Center(
+              child: Text(
+                'YAL Studio',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: 1.2,
+                  color: Colors.black45,
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
           ],
         ),
       ),

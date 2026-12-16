@@ -48,6 +48,16 @@ void main() {
           expect(tester.takeException(), isNull);
           expect(find.text('Tüm derslerin ve notların'), findsOneWidget);
 
+          final studio = find.text('YAL Studio');
+          await tester.scrollUntilVisible(
+            studio,
+            200,
+            scrollable: find.byType(Scrollable).first,
+          );
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+          expect(studio, findsOneWidget);
+
           if (scale == 1.0) {
             await tester.tap(gano);
             await tester.pumpAndSettle();
